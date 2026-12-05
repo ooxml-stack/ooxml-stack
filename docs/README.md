@@ -49,5 +49,8 @@ Use the current storage and public-content rules when handling their artifacts.
 | [Release profiles](../release-profiles/) | Historical verification inputs with retained identities |
 
 Historical package paths may refer to files now held externally or in the
-private platform. Their absence from a clone is not a passing result. See
+private platform. The P97/P98 mutation commands and fixture paths are original
+recorded identifiers; they are not replayable from the current public storefront
+or guaranteed to have a same-path equivalent in the platform monorepo. Their
+absence from a clone is not a passing result. See
 [artifact storage](ARTIFACT-STORAGE.md) for recovery before attempting a replay.

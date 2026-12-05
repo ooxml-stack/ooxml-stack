@@ -8,10 +8,9 @@ directories:
   private-key blocks, base64 basic-auth headers, AWS access key ids). These must
   never be committed, and a match means the value has to be rotated as well as
   removed.
-* **Reported** absolute home-path counts (a home directory prefix followed by a
-  user name). They leak a local username and make evidence non-portable; they
-  are reported so the count goes down deliberately rather than blocking every
-  change.
+* **Hard failure** on absolute home paths (a home directory prefix followed by
+  a user name). They leak a local username and make evidence non-portable; use
+  a workspace placeholder instead.
 """
 
 from __future__ import annotations
@@ -75,17 +74,22 @@ def main() -> int:
             path_hits += count
 
     print(f"evidence files scanned: {len(files)}")
-    print(
-        f"absolute home paths: {path_hits} occurrences in {path_files} files (reported, not blocking)"
-    )
-    if secrets:
+    print(f"absolute home paths: {path_hits} occurrences in {path_files} files")
+    if secrets or path_hits:
         for finding in secrets:
             print(f"credential pattern committed: {finding}", file=sys.stderr)
-        print(
-            "remove the value, rotate it, and keep only a placeholder such as "
-            "${OOXML_STACK_TOKEN}",
-            file=sys.stderr,
-        )
+        if secrets:
+            print(
+                "remove the value, rotate it, and keep only a placeholder such as "
+                "${OOXML_STACK_TOKEN}",
+                file=sys.stderr,
+            )
+        if path_hits:
+            print(
+                "replace absolute home paths with ${WORKSPACE}, ${TMPDIR}, or another "
+                "documented placeholder",
+                file=sys.stderr,
+            )
         return 1
     return 0
 

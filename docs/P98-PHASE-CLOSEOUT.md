@@ -1,5 +1,7 @@
 # P98 Phase Closeout
 
+> **Historical command note:** The commands and paths below are recorded from the original P98 revision. They are not replayable from the current public storefront; recover the external evidence and source revision first.
+
 > Historical record: results and commands describe the recorded revision.
 > Follow [current artifact storage](ARTIFACT-STORAGE.md) for external evidence
 > and the [documentation index](README.md) for current entry points.

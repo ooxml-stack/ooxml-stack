@@ -21,15 +21,13 @@ python3 scripts/check_evidence_redaction.py
 
 - **Hard failure** on the credential patterns above. A match means removing the
   value *and rotating it*: the commit history still contains it.
-- **Reported, not blocking**: absolute home-path counts. These leak a local
-  username and make evidence non-portable, but they are historical; the count is
-  expected to fall as files are touched.
+- **Hard failure** on absolute home paths in committed evidence. Replace them
+  with `${WORKSPACE}`, `${TMPDIR}`, or another documented placeholder.
 
 ## Current state
 
-- Evidence files scanned: 936
-- Credential patterns: none
-- Absolute home paths: 64 occurrences in 16 files (tracked for sanitisation; new files must not add any)
+The gate scans the tracked public evidence surfaces on every pull request and
+push. New and existing matches must be sanitized before the branch can pass.
 
 ## Where evidence belongs
 
