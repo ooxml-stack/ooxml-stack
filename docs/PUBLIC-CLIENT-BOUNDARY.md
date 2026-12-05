@@ -28,14 +28,9 @@ product architecture.
 
 | Component | Intended scope |
 | --- | --- |
-| Stack | Public documentation, capability contracts and shared engineering tools |
-| `ooxml-client` | MIT-licensed Python SDK, lightweight CLI, MCP launcher and examples |
-| Engine | Private execution implementation, with separately defined distribution terms |
-| Apps | Private full application and service; reusable client examples belong with the clients |
-| Format libraries and Core | Keep the enhanced implementation private; review general fixes for upstream contribution |
-| Spec | Candidate for an independent open-source release after data and license review |
-| Stubs | Keep with its implementation dependencies until independently useful |
-| Test Framework | Keep the complete implementation private; extract narrowly scoped public evidence checks |
+| Stack | Public storefront, documentation, capability contracts, release landing pages, and public hygiene gates |
+| `ooxml-client` | MIT-licensed Python SDK, lightweight CLI, MCP launcher, bundled skill, and examples |
+| Platform | Private monorepo for the Engine, Apps, format libraries, Core, Spec, Stubs, Test Framework, and internal release tooling |
 | Native Corpus | Private source documents and baselines; create separately reviewed public examples |
 
 These are access and product boundaries, not changes to existing licenses.
@@ -118,5 +113,6 @@ can establish artifact identity; it cannot establish semantic or visual fidelity
 without the relevant checks. Apply the [capability-claim rules](CAPABILITY-CLAIMS.md)
 to release descriptions and examples.
 
-An independent Spec release can follow its own review. It is not a prerequisite
-for the client distribution.
+The Spec component remains inside the private platform workspace. Any future
+independent release requires its own data, license, and provenance review; it is
+not a prerequisite for the client distribution.

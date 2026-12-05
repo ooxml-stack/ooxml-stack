@@ -8,31 +8,34 @@
 
 ## Developer Worktrees
 
-- Create development checkouts with `python3 -m scripts.dev_worktree` or
-  `make worktree`; see `docs/DEVELOPER-WORKTREES.md` for arguments and closeout.
-- The entry confines checkouts to `.worktrees/<task>/<repository>` and records
-  ownership and retirement conditions. Preserve failed/interrupted records for
-  inspection; runtime snapshots retain their own existing lifecycle contracts.
+- Create development checkouts with `ooxml-platform/scripts/dev_worktree.py` from
+  the private platform repository; see `docs/DEVELOPER-WORKTREES.md` for
+  arguments and closeout.
+- This public repository no longer carries a local worktree creator.
+- The platform entry confines checkouts to `.worktrees/<task>/<repository>` and
+  records ownership and retirement conditions. Preserve failed or interrupted
+  records for inspection.
 
 ## Capability Claims
 
-- Read `docs/CAPABILITY-CLAIMS.md` before making OOXML
-  compatibility, readability, editability, or full-write claims.
+- Read `docs/CAPABILITY-CLAIMS.md` before making OOXML compatibility,
+  readability, editability, or full-write claims.
 - Use capability names and measured denominators in user-facing docs. Do not use
   internal phase IDs as public claim language.
 - Store all generated evidence outside source checkouts; see
   `docs/ARTIFACT-STORAGE.md`. Historical paths are provenance references only.
 - Retain immutable regression inputs under `tests/fixtures/` only when consumed
   by tests. Do not promote generated campaigns back into the source tree.
-- Preserve external evidence, original failure outcomes, manifests, hashes and
+- Preserve external evidence, original failure outcomes, manifests, hashes, and
   Git/LFS recovery data. Release bundles are delivered as external artifacts.
 
 ## Repository Scope
 
 - Write public-facing documentation and contributor instructions in English.
-
-- This public repository contains coordination documentation and shared engineering
-  tooling. Use `docs/ARCHITECTURE.md` for ownership and `docs/README.md` for navigation.
+- This public repository is the storefront and documentation surface. Use
+  `docs/ARCHITECTURE.md` for ownership and `docs/README.md` for navigation.
+- Private runtime implementation, native release operations, dependency inventory,
+  shared-runner code, and mutation gates belong in `ooxml-platform`.
 - Apply `VISIBILITY.md` to source and documentation changes. Public tooling and
   pinned dependency identities do not authorize publishing private runtime code
   or evidence. Preserve existing caller paths when organizing documentation.
@@ -44,7 +47,7 @@
 - Use the GitHub privacy identity `iamtouchskyer
   <14212314+iamtouchskyer@users.noreply.github.com>` for the repository owner's
   author and committer fields. Never use a personal email address.
-- Before committing or pushing, verify author, committer and tagger identities,
+- Before committing or pushing, verify author, committer, and tagger identities,
   commit-message trailers, and newly added content. Use noreply addresses for
   attribution; do not replace other contributors' identities without permission.
 - Set this identity in repository-local Git configuration. Do not rely on a

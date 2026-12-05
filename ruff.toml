@@ -1,6 +1,6 @@
 target-version = "py310"
 line-length = 88
-src = ["scripts", "ooxml_runner", "tests"]
+src = ["scripts", "tests"]
 extend-exclude = ["typings", ".venv", "build", "dist", "artifacts"]
 
 [lint]

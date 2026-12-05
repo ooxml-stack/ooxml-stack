@@ -9,7 +9,5 @@ artifacts/
 build/
 dist/
 .venv/
-.venv-ecosystem-inventory
-.venv-ecosystem-inventory/
 *.log
 .worktrees/
