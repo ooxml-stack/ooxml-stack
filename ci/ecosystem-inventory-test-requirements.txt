@@ -1,4 +1,0 @@
--r ecosystem-inventory-requirements.txt
-pytest==9.0.3
-coverage>=7.0
-cryptography==50.0.2

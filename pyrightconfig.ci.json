@@ -5,7 +5,6 @@
   ],
   "include": [
     "scripts",
-    "ooxml_runner",
     "tests"
   ],
   "pythonPlatform": "All",

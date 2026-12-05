@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Fail when a declared runtime dependency is missing from THIRD-PARTY-NOTICES.md.
 
-The inventory must track what the package actually depends on. Dependencies that
-belong to this workspace itself (`ooxml-*`, `python-docx`, `python-pptx`,
-`python-xlsx`) are first-party components and are exempt; everything else has to
-appear in the notices table with its license.
+The declared dependencies must track what the public tooling actually uses.
+First-party OOXML repositories are exempt; everything else has to appear in the
+notices table with its license.
 """
 
 from __future__ import annotations
@@ -16,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NOTICES = ROOT / "THIRD-PARTY-NOTICES.md"
 PYPROJECT = ROOT / "pyproject.toml"
-FIRST_PARTY = re.compile(r"^(ooxml-|python-xlsx$|python-docx$|python-pptx$)")
+FIRST_PARTY = re.compile(r"^ooxml-")
 NAME = re.compile(r"^([A-Za-z0-9_.\-]+)")
 TABLE_ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|")
 

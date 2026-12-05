@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = ROOT / "docs" / "SIZE-EXCEPTIONS.md"
 FILE_LIMIT = 300
 FUNCTION_LIMIT = 50
-SOURCE_ROOTS = ("src", "scripts", "ooxml_runner", "backend", "mcp", "codegen", "tools")
+SOURCE_ROOTS = ("src", "scripts", "backend", "mcp", "codegen", "tools")
 SKIP_PARTS = {".venv", "build", "dist", "_gen", "__pycache__", "tests", "docs"}
 
 

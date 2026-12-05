@@ -36,16 +36,20 @@ and refusal cases; they do not certify the current runtime or a release. Runtime
 package resources under `src/.../evidence/` are shipped contract inputs, not local
 run output, and retain their existing ownership.
 
-For a historical release profile, bind a disposable external copy before running
-the existing core verifier. Expected metrics, hashes, and sizes remain unchanged:
+For a historical release profile, use the private `ooxml-platform` checkout and
+its core verifier against an external evidence store. Expected metrics, hashes,
+and sizes remain unchanged:
 
 ```bash
+cd /path/to/ooxml-platform
 export OOXML_ARTIFACT_ROOT=/path/to/external/artifacts
-python scripts/materialize_release_profile.py release-profiles/p51-ooxml-semantic-compatibility-1.locked.json --output /path/to/external/p51-profile.json
-python ../ooxml-core/scripts/verify_release_profile.py --profile /path/to/external/p51-profile.json
+uv run python packages/ooxml-core/scripts/verify_release_profile.py \
+  --profile /path/to/ooxml-projects/ooxml-stack/release-profiles/p51-ooxml-semantic-compatibility-1.locked.json \
+  --output /path/to/external/artifacts/p51-profile.json
 ```
 
-The core verifier still rejects missing or mismatched artifacts. This binding step
-does not run Office, models, or the release verifier. The redaction utility now
-requires `--root /external/export`; use a disposable export, since redaction
-changes content and optionally refreshes its own locks.
+The verifier still rejects missing or mismatched artifacts. It does not run
+Office, models, or a new release merely because the profile resolves. The
+redaction utility in this storefront requires `--root /external/export`; use a
+disposable export, since redaction changes content and optionally refreshes its
+own locks.
