@@ -8,8 +8,8 @@
   open-source boundary, source exposure, and delivery sequence.
 - [Capability claims](CAPABILITY-CLAIMS.md): how to describe reading, editing,
   preservation, and audit evidence.
-- [Compatibility contract](COMPATIBILITY-CONTRACT.md): the existing DOCX/PPTX
-  supported-valid-file contract and its limits.
+- [Compatibility contract](COMPATIBILITY-CONTRACT.md): the DOCX/PPTX/XLSX
+  supported-valid-file contract, measured evidence, and its limits.
 - [Public content policy](../VISIBILITY.md): publication, provenance, and licenses.
 
 ## Maintainer entry points
