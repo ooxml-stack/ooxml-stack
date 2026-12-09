@@ -11,7 +11,7 @@ enforces the first rule and measures the third.
 | Credentials | GitHub tokens (`ghp_…`, `github_pat_…`), `x-access-token:` headers, `-----BEGIN … PRIVATE KEY-----` blocks, AWS access key ids | an environment placeholder such as `${{ secrets.OOXML_STACK_TOKEN }}` |
 | Personal data | names, e-mail addresses, machine hostnames in receipts | the role, not the person (`the release operator`) |
 | Document content | text, cells or images lifted from a customer document | a size or hash, or a synthetic fixture the repository owns |
-| Absolute home paths | `/Users/<name>/…`, `/home/<name>/…` | a workspace-relative path, `${WORKSPACE}/…`, or `${TMPDIR}` |
+| Absolute home paths | a macOS or Linux user home path containing a real account name | a workspace-relative path, `${WORKSPACE}/…`, or `${TMPDIR}` |
 
 ## Enforcement
 
