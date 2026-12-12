@@ -1,24 +1,42 @@
 # Release notes
 
-## Client 0.1.61 and operation engine 0.1.58
+## Client 0.1.62 and operation engine 0.1.62
 
-This documentation set describes `ooxml-client 0.1.61` with
-`ooxml-operation-engine 0.1.58`.
+This documentation set describes `ooxml-client 0.1.62` with
+`ooxml-operation-engine 0.1.62`.
 
 ### Capability changes
 
 - Core MCP remains the eight-tool agent interface. The operation catalogue
   separates normal `primary` operations from lower-level `escape_hatch`
   operations.
+- Multi-file workspace capabilities are exposed through a physically separate
+  five-tool workspace MCP server (`mcp_workspace_server`) and CLI subcommands
+  (`ooxml workspace index|search|audit`, `ooxml sync check|apply`,
+  `ooxml batch fill`) without altering the core or workflow MCP profiles:
+  - Out-of-tree SHA-256 incremental workspace indexing and cross-document search
+    (text, object kind, and XLSX `defined_names`) returning addressable targets.
+  - Fleet workspace audit summarizing structural validity, layout geometry
+    facts, XLSX formula cache health, and stale cross-document bindings.
+  - Declarative cross-document binding and deterministic sync (`.ooxml-bind.json`)
+    from XLSX ranges into DOCX/PPTX tables, charts, and text slots compiled to
+    atomic single-file plans with lineage receipts and staleness checks.
+  - Batch template filling (`ooxml batch fill`) from one read-only DOCX/PPTX
+    template and an XLSX/JSON dataset with staging commits, residual placeholder
+    checks, layout checks, and `batch-manifest.json`.
 - `ooxml_man(topics=[...], format=...)` returns up to 20 operation manuals in
   one call. The client exposes the same flow as
   `ooxml man --topics op1,op2 --format ...`.
 - Compact reads provide a PPTX slide spatial skeleton, XLSX paginated Markdown
-  sheet views, and DOCX block-paginated text.
+  sheet views, and DOCX block-paginated text; large batch views deduplicate
+  repeated `allowed_operations` via `operation_sets`.
 - `ooxml_apply` accepts an atomic multi-operation plan. A `*.create` operation
-  can be followed by `$id`-aliased operations in the same call.
-- Primary batch operations include `table.set_cells`, `slide.set_texts`, and
-  DOCX `text.set_paragraphs`.
+  can be followed by `$id`-aliased operations in the same call (including
+  nested parameter targets such as PPTX connector endpoints and slide jumps).
+- Primary batch operations include `table.set_cells`, `slide.set_texts`,
+  DOCX `text.set_paragraphs`, DOCX `tracked.update_text` / `math.equation.create`
+  / `math.equation.replace` / `sdt.create`, and XLSX `chart.datalabels.set_style`
+  / `alternate_content.fallback.text.set`.
 - XLSX apply supports `recalculate="affected" | "all" | "none"`. Affected-cell
   recalculation uses `python_xlsx_eval`, a dependency DAG, and recursive
   `defined_names` resolution. It preserves formula text and writes evaluated
@@ -52,10 +70,11 @@ supports batched operation-manual lookup.
 - A six-artifact native Office run on Word 16.115.3, Excel 16.115.2, and
   PowerPoint 16.115.3 completed 6/6 open, save, and reopen operations with zero
   repair dialogs, crashes, or timeouts. All six Office-saved outputs passed
-  structural validation with zero findings.
-- The two Excel 16.115 native-save samples passed strict preservation with
-  `content_loss=[]`. Strict package preservation is not claimed for the measured
-  Word and PowerPoint saves.
+  structural validation with zero findings and passed bounded Office 16.115
+  package preservation with `content_loss=[]`.
+- Three paired multi-file benchmark scenarios (workspace index/search/audit,
+  cross-document XLSX-to-PPTX/DOCX sync, and 10-document batch mail-merge)
+  passed 3/3 with zero source mutations and zero structural validation findings.
 
 Structural validation, benchmark success, native open/save/reopen, and strict
 package preservation are separate evidence levels. The results do not establish
