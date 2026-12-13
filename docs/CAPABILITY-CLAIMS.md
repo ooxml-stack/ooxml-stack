@@ -11,8 +11,8 @@ version-bound validation evidence establishes what has actually been verified.
 
 ## Current public release scope
 
-This documentation describes `ooxml-client 0.1.65` with
-`ooxml-operation-engine 0.1.65`. The client and runtime version independently.
+This documentation describes `ooxml-client 0.1.66` with
+`ooxml-operation-engine 0.1.67`. The client and runtime version independently.
 Use `ooxml --version` for the installed client and `ooxml status` for the
 serving runtime identity.
 
@@ -35,6 +35,11 @@ The declared agent interface includes:
 - Batch primary operations for common high-turn edits: `table.set_cells` for
   DOCX and PPTX tables, `slide.set_texts` for explicit PPTX text frames, and
   `text.set_paragraphs` for DOCX paragraph and run replacement.
+- Enterprise document primitives: XLSX native pivot tables and slicers
+  (`pivot.create`, `slicer.add`, `table_slicer.add`), PPTX ChartEx modern charts
+  (`shape.add_chartex` for Treemap, Sunburst, Waterfall, and Funnel), and DOCX
+  native charts, section watermarks, and table of contents (`chart.add`,
+  `section.set_watermark`, `document.add_toc`).
 - XLSX save-time recalculation through `recalculate="affected"`, `"all"`, or
   `"none"`. The default is `affected`.
 - A deterministic `delivery_evidence.verdict` on apply responses with the

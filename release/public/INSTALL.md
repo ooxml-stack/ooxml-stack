@@ -1,7 +1,7 @@
 # OOXML macOS arm64 release
 
-This release documents `ooxml-client 0.1.65` with
-`ooxml-operation-engine 0.1.65`. The client and runtime are installed and
+This release documents `ooxml-client 0.1.66` with
+`ooxml-operation-engine 0.1.67`. The client and runtime are installed and
 version independently.
 
 This is a mixed native package with an embedded CPython runtime. It does not require a separately installed Python runtime.

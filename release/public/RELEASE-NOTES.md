@@ -1,15 +1,29 @@
 # Release notes
 
-## Client 0.1.65 and operation engine 0.1.65
+## Client 0.1.66 and operation engine 0.1.67
 
-This documentation set describes `ooxml-client 0.1.65` with
-`ooxml-operation-engine 0.1.65`.
+This documentation set describes `ooxml-client 0.1.66` with
+`ooxml-operation-engine 0.1.67`.
 
 ### Capability changes
 
 - Core MCP remains the eight-tool agent interface. The operation catalogue
   separates normal `primary` operations from lower-level `escape_hatch`
   operations.
+- Heavy enterprise primitives added to the operation catalogue and documented in
+  the bundled skill:
+  - XLSX native pivot tables (`pivot.create`) and pivot/table slicers
+    (`slicer.add`, `table_slicer.add`).
+  - PPTX Office 2016+ ChartEx modern charts (`shape.add_chartex`: Treemap,
+    Sunburst, Waterfall, Funnel) with leaf-first hierarchical dimensions and
+    explicit chart naming.
+  - DOCX enterprise document primitives: native chart creation (`chart.add`),
+    section watermarks (`section.set_watermark`), and table of contents
+    insertion (`document.add_toc`).
+- Apply payload budgeting bounds repeated nested results and large XLSX cell
+  arrays while preserving error details and `delivery_evidence.verdict`.
+  Large `ooxml_locate` responses automatically deduplicate repeated
+  `capabilities` via `operation_sets`.
 - Multi-file workspace access includes a dedicated `ooxml mcp-workspace`
   launcher, `ooxml probe --profile workspace`, and workspace-aware agent
   registration while preserving the core `ooxml` MCP entry.
