@@ -1,21 +1,36 @@
 # Release notes
 
-## Client 0.1.62 and operation engine 0.1.62
+## Client 0.1.65 and operation engine 0.1.65
 
-This documentation set describes `ooxml-client 0.1.62` with
-`ooxml-operation-engine 0.1.62`.
+This documentation set describes `ooxml-client 0.1.65` with
+`ooxml-operation-engine 0.1.65`.
 
 ### Capability changes
 
 - Core MCP remains the eight-tool agent interface. The operation catalogue
   separates normal `primary` operations from lower-level `escape_hatch`
   operations.
+- Multi-file workspace access includes a dedicated `ooxml mcp-workspace`
+  launcher, `ooxml probe --profile workspace`, and workspace-aware agent
+  registration while preserving the core `ooxml` MCP entry.
+- Workspace indexing and search default to verified content hashes. Explicit
+  `--fast` / `--no-verify-hash` mode may reuse a matching size and modification
+  time cache entry, but reports `hash_verified=false` and
+  `hash_source="stat_cache"` rather than claiming byte verification.
+- Workspace responses expose runtime/build identity consistently for index,
+  search, audit, sync, and batch operations. Excel error handling uses one
+  canonical set across audit and sync source guards.
+- DOCX rendering applies multi-script font fallback and a bundled Noto Emoji
+  asset in an isolated render environment. Sealed CJK and emoji fixtures render
+  without blank glyphs while the explicit-Arial trap still reports a missing
+  emoji glyph instead of silently substituting it.
 - Multi-file workspace capabilities are exposed through a physically separate
   five-tool workspace MCP server (`mcp_workspace_server`) and CLI subcommands
   (`ooxml workspace index|search|audit`, `ooxml sync check|apply`,
   `ooxml batch fill`) without altering the core or workflow MCP profiles:
-  - Out-of-tree SHA-256 incremental workspace indexing and cross-document search
-    (text, object kind, and XLSX `defined_names`) returning addressable targets.
+  - Out-of-tree content-hash incremental workspace indexing and cross-document
+    search (text, object kind, and XLSX `defined_names`) returning addressable
+    targets.
   - Fleet workspace audit summarizing structural validity, layout geometry
     facts, XLSX formula cache health, and stale cross-document bindings.
   - Declarative cross-document binding and deterministic sync (`.ooxml-bind.json`)

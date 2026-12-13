@@ -11,8 +11,8 @@ version-bound validation evidence establishes what has actually been verified.
 
 ## Current public release scope
 
-This documentation describes `ooxml-client 0.1.62` with
-`ooxml-operation-engine 0.1.62`. The client and runtime version independently.
+This documentation describes `ooxml-client 0.1.65` with
+`ooxml-operation-engine 0.1.65`. The client and runtime version independently.
 Use `ooxml --version` for the installed client and `ooxml status` for the
 serving runtime identity.
 
@@ -46,7 +46,16 @@ The declared agent interface includes:
   commands: incremental workspace indexing, cross-document search, fleet audit,
   declarative XLSX-to-DOCX/PPTX binding sync with lineage receipts, and batch
   template filling. All multi-file writes compile to atomic single-file
-  `ooxml_apply` plans and never mutate source files.
+  `ooxml_apply` plans and never mutate source files. The client also exposes
+  `ooxml mcp-workspace`, `ooxml probe --profile workspace`, and separate
+  workspace agent registration without changing the core eight-tool surface.
+- Workspace hashing is strict by default. `--fast` / `--no-verify-hash` may
+  reuse a matching size and modification time cache entry, but the response
+  reports `hash_verified=false` and `hash_source="stat_cache"` rather than
+  claiming current byte verification.
+- DOCX render evidence may use the sandbox-only multi-script font profile and
+  bundled Noto Emoji asset. This is renderer evidence, not native Word
+  acceptance or a promise that every host font declaration will be ignored.
 
 ## Describe the behavior being measured
 

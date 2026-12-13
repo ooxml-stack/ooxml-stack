@@ -4,8 +4,8 @@ The public storefront for OOXML Stack: documentation, compatibility contracts,
 release notes, installation guidance, and the public workspace policy for Office
 document tooling used by agents.
 
-The current public client is `ooxml-client 0.1.61` and the documented runtime is
-`ooxml-operation-engine 0.1.58`. Supported operations and compatibility claims
+The current public client is `ooxml-client 0.1.65` and the documented runtime is
+`ooxml-operation-engine 0.1.65`. Supported operations and compatibility claims
 are tied to those identities and their measured evidence, not inferred from a
 format name or client version alone.
 
