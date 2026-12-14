@@ -1,15 +1,20 @@
 # Release notes
 
-## Client 0.1.66 and operation engine 0.1.67
+## Client 0.1.68 and operation engine 0.1.70
 
-This documentation set describes `ooxml-client 0.1.66` with
-`ooxml-operation-engine 0.1.67`.
+This documentation set describes `ooxml-client 0.1.68` with
+`ooxml-operation-engine 0.1.70`.
 
 ### Capability changes
 
 - Core MCP remains the eight-tool agent interface. The operation catalogue
   separates normal `primary` operations from lower-level `escape_hatch`
   operations.
+- Multi-file workspace surface expanded to six tools (`ooxml_workspace_index`,
+  `ooxml_workspace_search`, `ooxml_workspace_audit`, `ooxml_workspace_sync`,
+  `ooxml_workspace_batch`, and `ooxml_workspace_assemble_deck`) with matching
+  CLI `ooxml workspace assemble` for lossless multi-source PPTX deck assembly
+  preserving slide masters, media, charts, and theme relationships.
 - Heavy enterprise primitives added to the operation catalogue and documented in
   the bundled skill:
   - XLSX native pivot tables (`pivot.create`) and pivot/table slicers
