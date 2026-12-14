@@ -11,8 +11,8 @@ version-bound validation evidence establishes what has actually been verified.
 
 ## Current public release scope
 
-This documentation describes `ooxml-client 0.1.66` with
-`ooxml-operation-engine 0.1.67`. The client and runtime version independently.
+This documentation describes `ooxml-client 0.1.68` with
+`ooxml-operation-engine 0.1.70`. The client and runtime version independently.
 Use `ooxml --version` for the installed client and `ooxml status` for the
 serving runtime identity.
 
@@ -47,11 +47,12 @@ The declared agent interface includes:
 - Read-only `layout_geometry_facts` from
   `ooxml_validate(level="semantic")` for supported layout geometry checks.
 - Multi-file workspace operations via the standalone `mcp_workspace_server`
-  entrypoint (5 tools) and `ooxml workspace` / `ooxml sync` / `ooxml batch` CLI
+  entrypoint (6 tools) and `ooxml workspace` / `ooxml sync` / `ooxml batch` CLI
   commands: incremental workspace indexing, cross-document search, fleet audit,
-  declarative XLSX-to-DOCX/PPTX binding sync with lineage receipts, and batch
-  template filling. All multi-file writes compile to atomic single-file
-  `ooxml_apply` plans and never mutate source files. The client also exposes
+  declarative XLSX-to-DOCX/PPTX binding sync with lineage receipts, batch
+  template filling, and lossless multi-source PPTX deck assembly
+  (`ooxml_workspace_assemble_deck` / `ooxml workspace assemble`). All multi-file
+  writes compile to atomic single-file operations and never mutate source files. The client also exposes
   `ooxml mcp-workspace`, `ooxml probe --profile workspace`, and separate
   workspace agent registration without changing the core eight-tool surface.
 - Workspace hashing is strict by default. `--fast` / `--no-verify-hash` may
