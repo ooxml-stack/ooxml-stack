@@ -11,8 +11,8 @@ version-bound validation evidence establishes what has actually been verified.
 
 ## Current public release scope
 
-This documentation describes `ooxml-client 0.1.68` with
-`ooxml-operation-engine 0.1.70`. The client and runtime version independently.
+This documentation describes `ooxml-client 0.1.69` with
+`ooxml-operation-engine 0.1.72`. The client and runtime version independently.
 Use `ooxml --version` for the installed client and `ooxml status` for the
 serving runtime identity.
 
