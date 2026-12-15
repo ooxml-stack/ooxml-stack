@@ -1,15 +1,31 @@
 # Release notes
 
-## Client 0.1.68 and operation engine 0.1.70
+## Client 0.1.69 and operation engine 0.1.72
 
-This documentation set describes `ooxml-client 0.1.68` with
-`ooxml-operation-engine 0.1.70`.
+This documentation set describes `ooxml-client 0.1.69` with
+`ooxml-operation-engine 0.1.72`.
 
 ### Capability changes
 
 - Core MCP remains the eight-tool agent interface. The operation catalogue
   separates normal `primary` operations from lower-level `escape_hatch`
   operations.
+- Advanced native primitives added to the operation catalogue and verified with
+  real Microsoft Office 16.115.3 open/save/reopen (4/4 zero repair dialogs,
+  zero post-save structural findings):
+  - PPTX motion and custom vector primitives: `animation.add` (supporting
+    `on_click` numeric delays and `after_previous`/`with_previous` sequencing),
+    `slide.set_transition` (auto-advance timing and native `.wav` audio
+    embedding), and fixed-domain `shape.add_freeform` (`moveTo`/`lineTo`/
+    `cubicBezTo`/`arcTo`/`close`).
+  - XLSX native Excel 365 dynamic-array `FILTER(...)` spill (`cell.set_formula`
+    with `dynamic_array=true`): `xl/metadata.xml` (`XLDAPR` / `xda:dynamicArrayProperties`),
+    spill cache writeback, blocker `#SPILL!` single-cell collapse with `#VALUE!`
+    legacy fallback, and metadata/spill structural validation.
+  - DOCX font embedding (`font.embed`) backed by a shared pure-Python SFNT/ODTTF
+    module in `ooxml-core`: `OS/2 fsType` rights enforcement, `cmap` glyph
+    coverage checks, ECMA-376 ODTTF GUID XOR obfuscation/verification,
+    `fontTable.xml`, and `embedTrueTypeFonts`.
 - Multi-file workspace surface expanded to six tools (`ooxml_workspace_index`,
   `ooxml_workspace_search`, `ooxml_workspace_audit`, `ooxml_workspace_sync`,
   `ooxml_workspace_batch`, and `ooxml_workspace_assemble_deck`) with matching
